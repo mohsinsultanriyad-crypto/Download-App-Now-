@@ -38,4 +38,51 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
     }
+
+    // Scroll Reveal Animation
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealOnScroll = () => {
+        for (let i = 0; i < revealElements.length; i++) {
+            const windowHeight = window.innerHeight;
+            const elementTop = revealElements[i].getBoundingClientRect().top;
+            const elementVisible = 150;
+            if (elementTop < windowHeight - elementVisible) {
+                revealElements[i].classList.add('active');
+                
+                // If it's the stats section, trigger the counter
+                if (revealElements[i].classList.contains('stats-section')) {
+                    animateCounters();
+                }
+            }
+        }
+    };
+
+    window.addEventListener('scroll', revealOnScroll);
+    revealOnScroll(); // Initial check
+
+    // Stats Counter Animation
+    let countersStarted = false;
+    function animateCounters() {
+        if (countersStarted) return;
+        countersStarted = true;
+        
+        const counters = document.querySelectorAll('.stat-number');
+        counters.forEach(counter => {
+            const target = +counter.getAttribute('data-target');
+            const duration = 2000; // 2 seconds
+            const increment = target / (duration / 16); // 60fps
+            
+            let current = 0;
+            const updateCounter = () => {
+                current += increment;
+                if (current < target) {
+                    counter.innerText = Math.ceil(current).toLocaleString() + (target === 100 ? '%' : '+');
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    counter.innerText = target.toLocaleString() + (target === 100 ? '%' : '+');
+                }
+            };
+            updateCounter();
+        });
+    }
 });
