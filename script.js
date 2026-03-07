@@ -1,6 +1,6 @@
-let countersStarted = false;
-
 document.addEventListener('DOMContentLoaded', () => {
+    let countersStarted = false;
+
     // FAQ Accordion
     const faqItems = document.querySelectorAll('.faq-item');
     
@@ -63,7 +63,6 @@ document.addEventListener('DOMContentLoaded', () => {
     revealOnScroll(); // Initial check
 
     // Stats Counter Animation
-    let countersStarted = false;
     function animateCounters() {
         if (countersStarted) return;
         countersStarted = true;
