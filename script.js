@@ -1,6 +1,35 @@
-document.addEventListener('DOMContentLoaded', () => {
-    let countersStarted = false;
+// Initialize variables at the top to avoid TDZ (Temporal Dead Zone) errors
+let countersStarted = false;
 
+// Stats Counter Animation Function
+function animateCounters() {
+    if (countersStarted) return;
+
+    const counters = document.querySelectorAll('.stat-number');
+    if (counters.length === 0) return;
+
+    countersStarted = true;
+
+    counters.forEach(counter => {
+        const target = +counter.getAttribute('data-target');
+        const duration = 2000; // 2 seconds
+        const increment = target / (duration / 16); // 60fps
+
+        let current = 0;
+        const updateCounter = () => {
+            current += increment;
+            if (current < target) {
+                counter.innerText = Math.ceil(current).toLocaleString() + (target === 100 ? '%' : '+');
+                requestAnimationFrame(updateCounter);
+            } else {
+                counter.innerText = target.toLocaleString() + (target === 100 ? '%' : '+');
+            }
+        };
+        updateCounter();
+    });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
     // FAQ Accordion
     const faqItems = document.querySelectorAll('.faq-item');
     
@@ -48,10 +77,11 @@ document.addEventListener('DOMContentLoaded', () => {
             const windowHeight = window.innerHeight;
             const elementTop = revealElements[i].getBoundingClientRect().top;
             const elementVisible = 150;
+
             if (elementTop < windowHeight - elementVisible) {
                 revealElements[i].classList.add('active');
                 
-                // If it's the stats section, trigger the counter
+                // Trigger counter if stats section is revealed
                 if (revealElements[i].classList.contains('stats-section')) {
                     animateCounters();
                 }
@@ -59,31 +89,9 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
+    // Events for Scroll
     window.addEventListener('scroll', revealOnScroll);
-    revealOnScroll(); // Initial check
 
-    // Stats Counter Animation
-    function animateCounters() {
-        if (countersStarted) return;
-        countersStarted = true;
-        
-        const counters = document.querySelectorAll('.stat-number');
-        counters.forEach(counter => {
-            const target = +counter.getAttribute('data-target');
-            const duration = 2000; // 2 seconds
-            const increment = target / (duration / 16); // 60fps
-            
-            let current = 0;
-            const updateCounter = () => {
-                current += increment;
-                if (current < target) {
-                    counter.innerText = Math.ceil(current).toLocaleString() + (target === 100 ? '%' : '+');
-                    requestAnimationFrame(updateCounter);
-                } else {
-                    counter.innerText = target.toLocaleString() + (target === 100 ? '%' : '+');
-                }
-            };
-            updateCounter();
-        });
-    }
+    // Initial checks
+    revealOnScroll();
 });
