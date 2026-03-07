@@ -41,25 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Scroll Reveal Animation
     const revealElements = document.querySelectorAll('.reveal');
-    const revealOnScroll = () => {
-        for (let i = 0; i < revealElements.length; i++) {
-            const windowHeight = window.innerHeight;
-            const elementTop = revealElements[i].getBoundingClientRect().top;
-            const elementVisible = 150;
-            if (elementTop < windowHeight - elementVisible) {
-                revealElements[i].classList.add('active');
-                
-                // If it's the stats section, trigger the counter
-                if (revealElements[i].classList.contains('stats-section')) {
-                    animateCounters();
-                }
-            }
-        }
-    };
-
-    window.addEventListener('scroll', revealOnScroll);
-    revealOnScroll(); // Initial check
-
+    
     // Stats Counter Animation
     let countersStarted = false;
     function animateCounters() {
@@ -85,4 +67,23 @@ document.addEventListener('DOMContentLoaded', () => {
             updateCounter();
         });
     }
+
+    const revealOnScroll = () => {
+        for (let i = 0; i < revealElements.length; i++) {
+            const windowHeight = window.innerHeight;
+            const elementTop = revealElements[i].getBoundingClientRect().top;
+            const elementVisible = 150;
+            if (elementTop < windowHeight - elementVisible) {
+                revealElements[i].classList.add('active');
+                
+                // If it's the stats section, trigger the counter
+                if (revealElements[i].classList.contains('stats-section')) {
+                    animateCounters();
+                }
+            }
+        }
+    };
+
+    window.addEventListener('scroll', revealOnScroll);
+    revealOnScroll(); // Initial check
 });
